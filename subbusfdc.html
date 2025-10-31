@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[Your Name] - Salesforce Developer</title>
+    <meta name="description" content="Freelance Salesforce Developer with 3+ years of experience in LWC, Apex, and integrations. Let's build your next solution.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #00A1E0; /* Salesforce Blue */
+            --secondary-color: #181E2E; /* Dark Navy */
+            --background-color: #f4f7f6;
+            --text-color: #333;
+            --light-gray: #fff;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            background: var(--light-gray);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.3s ease;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .navbar .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .navbar .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--light-gray);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+        .hero h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .hero-buttons .btn {
+            background: var(--light-gray);
+            color: var(--secondary-color);
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 5px;
+            display: inline-block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hero-buttons .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .hero-buttons .btn-secondary {
+            background: transparent;
+            color: var(--light-gray);
+            border: 2px solid var(--light-gray);
+        }
+        .hero-buttons .btn-secondary:hover {
+            background: var(--light-gray);
+        }
+
+        /* --- About Section --- */
+        .about .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .about-image {
+            flex: 1;
+            max-width: 350px;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+        }
+        .about-content {
+            flex: 2;
+        }
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        /* --- Skills Section --- */
+        .skills {
+            background: var(--secondary-color);
+            color: var(--light-gray);
+        }
+        .skills h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: left;
+        }
+        .skills-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .skills-category ul {
+            list-style: none;
+            padding: 0;
+        }
+        .skills-category li {
+            padding: 8px 0;
+            border-bottom: 1px solid #444;
+        }
+
+        /* --- Projects Section --- */
+        .projects h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        .project-card {
+            background: var(--light-gray);
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+        }
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .project-card-content {
+            padding: 25px;
+        }
+        .project-card-content h3 {
+            margin-bottom: 10px;
+        }
+        .project-card-content p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .tech-tags {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .project-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            background: var(--secondary-color);
+            color: var(--light-gray);
+        }
+        .contact h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        .contact .container {
+            display: flex;
+            gap: 40px;
+        }
+        .contact-form, .contact-details {
+            flex: 1;
+        }
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border: 1px solid #555;
+            background: #333;
+            color: var(--light-gray);
+            font-family: 'Roboto', sans-serif;
+        }
+        .contact-form .btn {
+            background: var(--primary-color);
+            color: var(--light-gray);
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .contact-form .btn:hover {
+            background: #0088c1;
+        }
+        .contact-details p {
+            margin-bottom: 15px;
+        }
+        .contact-details a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            background: var(--light-gray);
+            color: #666;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .navbar .nav-links { display: none; } /* Simple hide for mobile, you can add a hamburger menu later */
+            .hero h1 { font-size: 2.5rem; }
+            .hero h3 { font-size: 1.2rem; }
+            .about .container { flex-direction: column; text-align: center; }
+            .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+            .contact .container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">[Your Name]</a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Salesforce Developer</h1>
+                <h3>Building Scalable Solutions</h3>
+                <p>With 3 years of experience in LWC, Apex, and complex integrations, I help businesses unlock the full potential of the Salesforce platform.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">View My Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-image">
+                    <!-- TODO: Replace with your photo -->
+                    <img src="https://via.placeholder.com/350x350.png?text=Your+Photo" alt="Photo of [Your Name]">
+                </div>
+                <div class="about-content">
+                    <h2>About Me</h2>
+                    <p>Hi, I'm <strong>[Your Name]</strong>, a passionate Salesforce Developer with over 3 years of experience architecting and building solutions on the platform. I don't just write code; I solve business problems.</p>
+                    <p>My expertise lies in the entire Salesforce development stack, from crafting pixel-perfect, responsive user interfaces with <strong>Lightning Web Components (LWC)</strong> to building robust backend logic with <strong>Apex</strong>. I have a strong track record of designing and implementing seamless <strong>integrations</strong> that connect Salesforce to external systems, breaking down data silos and automating critical business processes.</p>
+                    <p>I am currently available for freelance projects. Let's build something great together.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2>My Skills & Services</h2>
+                <div class="skills-grid">
+                    <div class="skills-category">
+                        <h3>⚡ Frontend Development</h3>
+                        <ul>
+                            <li>Lightning Web Components (LWC)</li>
+                            <li>Aura Components</li>
+                            <li>Visualforce Pages</li>
+                            <li>Lightning Design System (SLDS)</li>
+                        </ul>
+                    </div>
+                    <div class="skills-category">
+                        <h3>🔧 Backend Development</h3>
+                        <ul>
+                            <li>Apex (Triggers, Classes)</li>
+                            <li>Synchronous & Asynchronous Apex</li>
+                            <li>SOQL & SOSL</li>
+                            <li>Bulkification & Best Practices</li>
+                        </ul>
+                    </div>
+                    <div class="skills-category">
+                        <h3>🔗 Integration & Automation</h3>
+                        <ul>
+                            <li>Salesforce APIs (REST, SOAP)</li>
+                            <li>Apex Callouts & Named Credentials</li>
+                            <li>Platform Events & Change Data Capture</li>
+                            <li>Flow & Process Builder</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2>Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <!-- TODO: Replace with a project image -->
+                        <img src="https://via.placeholder.com/600x200.png?text=Quote-to-Cash+Integration" alt="Quote-to-Cash Integration Project">
+                        <div class="project-card-content">
+                            <h3>Automated Quote-to-Cash Integration</h3>
+                            <p>The client's sales team was manually creating invoices in an external system after a quote was closed-won, leading to delays and errors. I designed and built a real-time integration using a Platform Event and an Apex Callout to automate the entire process.</p>
+                            <div class="tech-tags"><strong>Technologies:</strong> LWC, Apex, Platform Events, REST API</div>
+                            <a href="#" class="project-link">View Case Study →</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <!-- TODO: Replace with a project image -->
+                        <img src="https://via.placeholder.com/600x200.png?text=LWC+Data+Dashboard" alt="LWC Data Dashboard Project">
+                        <div class="project-card-content">
+                            <h3>Custom LWC Data Visualization Dashboard</h3>
+                            <p>Standard Salesforce reports couldn't provide a combined view of KPIs for leadership. I developed a custom LWC that aggregates data from multiple objects and displays interactive charts and graphs, giving leadership a real-time view of business health.</p>
+                            <div class="tech-tags"><strong>Technologies:</strong> LWC, Apex, SOQL, JavaScript Charting Library</div>
+                            <a href="#" class="project-link">View Case Study →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-form-wrapper">
+                    <p>Have a project in mind or need a dedicated Salesforce developer? I'd love to hear from you. Feel free to reach out directly or fill out the form below.</p>
+                    <form name="contact" method="POST" data-netlify="true" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-details">
+                     <p><strong>Or reach out directly:</strong></p>
+                     <p><strong>Email:</strong> <a href="mailto:[Your.Email@example.com]">[Your.Email@example.com]</a></p>
+                     <p><strong>Phone:</strong> <a href="tel:+15551234567">[+1-555-123-4567]</a></p>
+                     <p><strong>LinkedIn:</strong> <a href="[Link to your LinkedIn Profile]" target="_blank">linkedin.com/in/yourprofile</a></p>
+                     <p><strong>GitHub:</strong> <a href="[Link to your GitHub Profile]" target="_blank">github.com/yourusername</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 [Your Name]. Built with ❤️ and lots of ☕.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
